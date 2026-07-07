@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+
+exec dnx Microsoft.PowerApps.CanvasAuthoring.McpServer --yes --prerelease --source https://api.nuget.org/v3/index.json

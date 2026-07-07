@@ -1,0 +1,460 @@
+Screens:
+  scrRegistroIncidente:
+    Properties:
+      Fill: =RGBA(246, 248, 250, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - rectHeaderRegistro:
+          Control: Rectangle
+          Properties:
+            Fill: =RGBA(17, 24, 39, 1)
+            Height: =96
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+      - lblTituloRegistro:
+          Control: Label
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =22
+            Text: ="Registro de incidente"
+            Width: =520
+            X: =32
+            Y: =20
+      - lblSubtituloRegistro:
+          Control: Label
+          Properties:
+            Color: =RGBA(209, 213, 219, 1)
+            Height: =28
+            Size: =12
+            Text: ="Formulario simple de ciberinteligencia - sin conectores"
+            Width: =620
+            X: =32
+            Y: =58
+      - lblPasoRegistro:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(209, 213, 219, 1)
+            Height: =28
+            Size: =12
+            Text: ="Paso 1 de 3"
+            Width: =160
+            X: =Parent.Width - 192
+            Y: =34
+      - lblTituloIncidente:
+          Control: Label
+          Properties:
+            Color: =RGBA(31, 41, 55, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =12
+            Text: ="Titulo del incidente"
+            Width: =300
+            X: =48
+            Y: =132
+      - txtTituloIncidente:
+          Control: TextInput
+          Properties:
+            AccessibleLabel: ="Titulo del incidente"
+            Appearance: ='TextInputCanvas.Appearance'.Outline
+            Height: =44
+            Placeholder: ="Ej. Phishing dirigido a finanzas"
+            Required: =true
+            Width: =560
+            X: =48
+            Y: =162
+      - lblReportadoPor:
+          Control: Label
+          Properties:
+            Color: =RGBA(31, 41, 55, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =12
+            Text: ="Reportado por"
+            Width: =260
+            X: =648
+            Y: =132
+      - txtReportadoPor:
+          Control: TextInput
+          Properties:
+            AccessibleLabel: ="Reportado por"
+            Appearance: ='TextInputCanvas.Appearance'.Outline
+            Height: =44
+            Placeholder: ="Nombre o area"
+            Width: =360
+            X: =648
+            Y: =162
+      - lblFechaDeteccion:
+          Control: Label
+          Properties:
+            Color: =RGBA(31, 41, 55, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =12
+            Text: ="Fecha de deteccion"
+            Width: =260
+            X: =48
+            Y: =232
+      - txtFechaDeteccion:
+          Control: TextInput
+          Properties:
+            AccessibleLabel: ="Fecha de deteccion"
+            Appearance: ='TextInputCanvas.Appearance'.Outline
+            Height: =44
+            Placeholder: ="AAAA-MM-DD HH:mm"
+            Width: =260
+            X: =48
+            Y: =262
+      - lblSeveridad:
+          Control: Label
+          Properties:
+            Color: =RGBA(31, 41, 55, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =12
+            Text: ="Severidad"
+            Width: =260
+            X: =348
+            Y: =232
+      - ddSeveridad:
+          Control: DropDown
+          Properties:
+            AccessibleLabel: ="Severidad"
+            Appearance: ='DropdownCanvas.Appearance'.Outline
+            Height: =44
+            Items: =["Baja", "Media", "Alta", "Critica"]
+            Width: =260
+            X: =348
+            Y: =262
+      - lblCategoria:
+          Control: Label
+          Properties:
+            Color: =RGBA(31, 41, 55, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =12
+            Text: ="Categoria"
+            Width: =260
+            X: =648
+            Y: =232
+      - ddCategoria:
+          Control: DropDown
+          Properties:
+            AccessibleLabel: ="Categoria"
+            Appearance: ='DropdownCanvas.Appearance'.Outline
+            Height: =44
+            Items: =["Phishing", "Malware", "Acceso no autorizado", "Exfiltracion", "Otro"]
+            Width: =360
+            X: =648
+            Y: =262
+      - lblResumenInicial:
+          Control: Label
+          Properties:
+            Color: =RGBA(31, 41, 55, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =12
+            Text: ="Resumen inicial"
+            Width: =300
+            X: =48
+            Y: =332
+      - txtResumenInicial:
+          Control: TextInput
+          Properties:
+            AccessibleLabel: ="Resumen inicial"
+            Appearance: ='TextInputCanvas.Appearance'.Outline
+            Height: =120
+            Mode: ='TextInputCanvas.Mode'.Multiline
+            Placeholder: ="Describe que ocurrio, como se detecto y alcance preliminar."
+            Width: =960
+            X: =48
+            Y: =362
+      - btnRegistroSiguiente:
+          Control: Button
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Primary
+            Height: =44
+            OnSelect: =Navigate(scrDetalleTecnico, ScreenTransition.Fade)
+            Text: ="Siguiente"
+            Width: =160
+            X: =848
+            Y: =520
+
+  scrDetalleTecnico:
+    Properties:
+      Fill: =RGBA(246, 248, 250, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - rectHeaderDetalle:
+          Control: Rectangle
+          Properties:
+            Fill: =RGBA(17, 24, 39, 1)
+            Height: =96
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+      - lblTituloDetalle:
+          Control: Label
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =22
+            Text: ="Detalle tecnico"
+            Width: =520
+            X: =32
+            Y: =20
+      - lblSubtituloDetalle:
+          Control: Label
+          Properties:
+            Color: =RGBA(209, 213, 219, 1)
+            Height: =28
+            Size: =12
+            Text: ="Indicadores, activos afectados y contencion inicial"
+            Width: =620
+            X: =32
+            Y: =58
+      - lblPasoDetalle:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(209, 213, 219, 1)
+            Height: =28
+            Size: =12
+            Text: ="Paso 2 de 3"
+            Width: =160
+            X: =Parent.Width - 192
+            Y: =34
+      - lblActivos:
+          Control: Label
+          Properties:
+            Color: =RGBA(31, 41, 55, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =12
+            Text: ="Activos afectados"
+            Width: =300
+            X: =48
+            Y: =132
+      - txtActivos:
+          Control: TextInput
+          Properties:
+            AccessibleLabel: ="Activos afectados"
+            Appearance: ='TextInputCanvas.Appearance'.Outline
+            Height: =44
+            Placeholder: ="Hostname, IP, usuario, aplicacion o segmento"
+            Width: =960
+            X: =48
+            Y: =162
+      - lblIndicadores:
+          Control: Label
+          Properties:
+            Color: =RGBA(31, 41, 55, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =12
+            Text: ="Indicadores observados"
+            Width: =300
+            X: =48
+            Y: =232
+      - txtIndicadores:
+          Control: TextInput
+          Properties:
+            AccessibleLabel: ="Indicadores observados"
+            Appearance: ='TextInputCanvas.Appearance'.Outline
+            Height: =96
+            Mode: ='TextInputCanvas.Mode'.Multiline
+            Placeholder: ="Dominios, hashes, IPs, correos, URLs o alertas relevantes."
+            Width: =460
+            X: =48
+            Y: =262
+      - lblVector:
+          Control: Label
+          Properties:
+            Color: =RGBA(31, 41, 55, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =12
+            Text: ="Vector de ataque"
+            Width: =300
+            X: =548
+            Y: =232
+      - ddVector:
+          Control: DropDown
+          Properties:
+            AccessibleLabel: ="Vector de ataque"
+            Appearance: ='DropdownCanvas.Appearance'.Outline
+            Height: =44
+            Items: =["Correo", "Web", "Credenciales", "Endpoint", "Red", "Desconocido"]
+            Width: =460
+            X: =548
+            Y: =262
+      - lblContencion:
+          Control: Label
+          Properties:
+            Color: =RGBA(31, 41, 55, 1)
+            FontWeight: =FontWeight.Semibold
+            Height: =28
+            Size: =12
+            Text: ="Acciones de contencion"
+            Width: =300
+            X: =548
+            Y: =322
+      - txtContencion:
+          Control: TextInput
+          Properties:
+            AccessibleLabel: ="Acciones de contencion"
+            Appearance: ='TextInputCanvas.Appearance'.Outline
+            Height: =96
+            Mode: ='TextInputCanvas.Mode'.Multiline
+            Placeholder: ="Bloqueos, aislamiento, cambio de credenciales o escalamiento."
+            Width: =460
+            X: =548
+            Y: =352
+      - btnDetalleAtras:
+          Control: Button
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =44
+            OnSelect: =Back()
+            Text: ="Atras"
+            Width: =140
+            X: =48
+            Y: =520
+      - btnDetalleSiguiente:
+          Control: Button
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Primary
+            Height: =44
+            OnSelect: =Navigate(scrRevisionIncidente, ScreenTransition.Fade)
+            Text: ="Siguiente"
+            Width: =160
+            X: =848
+            Y: =520
+
+  scrRevisionIncidente:
+    Properties:
+      Fill: =RGBA(246, 248, 250, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - rectHeaderRevision:
+          Control: Rectangle
+          Properties:
+            Fill: =RGBA(17, 24, 39, 1)
+            Height: =96
+            Width: =Parent.Width
+            X: =0
+            Y: =0
+      - lblTituloRevision:
+          Control: Label
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =38
+            Size: =22
+            Text: ="Revision del incidente"
+            Width: =520
+            X: =32
+            Y: =20
+      - lblSubtituloRevision:
+          Control: Label
+          Properties:
+            Color: =RGBA(209, 213, 219, 1)
+            Height: =28
+            Size: =12
+            Text: ="Resumen local para validar captura antes de conectar datos"
+            Width: =620
+            X: =32
+            Y: =58
+      - lblPasoRevision:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(209, 213, 219, 1)
+            Height: =28
+            Size: =12
+            Text: ="Paso 3 de 3"
+            Width: =160
+            X: =Parent.Width - 192
+            Y: =34
+      - lblResumenRevision:
+          Control: Label
+          Properties:
+            Color: =RGBA(17, 24, 39, 1)
+            FontWeight: =FontWeight.Bold
+            Height: =30
+            Size: =16
+            Text: ="Resumen"
+            Width: =240
+            X: =48
+            Y: =128
+      - lblResumenValores:
+          Control: Label
+          Properties:
+            AutoHeight: =true
+            Color: =RGBA(31, 41, 55, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =280
+            LineHeight: =1.35
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Size: =12
+            Text: |-
+              ="Titulo: " & Coalesce(txtTituloIncidente.Value, "-") & Char(10) &
+              "Reportado por: " & Coalesce(txtReportadoPor.Value, "-") & Char(10) &
+              "Fecha deteccion: " & Coalesce(txtFechaDeteccion.Value, "-") & Char(10) &
+              "Severidad: " & Coalesce(ddSeveridad.Selected.Value, "-") & Char(10) &
+              "Categoria: " & Coalesce(ddCategoria.Selected.Value, "-") & Char(10) &
+              "Vector: " & Coalesce(ddVector.Selected.Value, "-") & Char(10) &
+              "Activos: " & Coalesce(txtActivos.Value, "-") & Char(10) &
+              "Indicadores: " & Coalesce(txtIndicadores.Value, "-") & Char(10) &
+              "Contencion: " & Coalesce(txtContencion.Value, "-")
+            Width: =960
+            X: =48
+            Y: =170
+      - lblNotaRevision:
+          Control: Label
+          Properties:
+            Color: =RGBA(75, 85, 99, 1)
+            Height: =44
+            Size: =11
+            Text: |-
+              ="Modo prueba: el boton Enviar solo muestra una notificacion. No guarda datos ni usa conectores."
+            Width: =960
+            X: =48
+            Y: =464
+      - btnRevisionAtras:
+          Control: Button
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =44
+            OnSelect: =Back()
+            Text: ="Atras"
+            Width: =140
+            X: =48
+            Y: =520
+      - btnRevisionLimpiar:
+          Control: Button
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Secondary
+            Height: =44
+            OnSelect: =Reset(txtTituloIncidente); Reset(txtReportadoPor); Reset(txtFechaDeteccion); Reset(txtResumenInicial); Reset(txtActivos); Reset(txtIndicadores); Reset(txtContencion); Navigate(scrRegistroIncidente, ScreenTransition.Fade)
+            Text: ="Limpiar"
+            Width: =140
+            X: =708
+            Y: =520
+      - btnRevisionEnviar:
+          Control: Button
+          Properties:
+            Appearance: ='ButtonCanvas.Appearance'.Primary
+            Height: =44
+            OnSelect: =Notify("Incidente capturado localmente. No hay conectores configurados.", NotificationType.Success)
+            Text: ="Enviar prueba"
+            Width: =160
+            X: =848
+            Y: =520

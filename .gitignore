@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+last-xdg-open-url.txt
+canvas-sync-verify/
+remote-check/
+
