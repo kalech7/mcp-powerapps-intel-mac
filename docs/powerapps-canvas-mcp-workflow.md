@@ -7,26 +7,41 @@ Use this workflow when editing any Canvas App from Codex.
 
 ## Requirements
 
-- Docker running.
+- Docker Desktop installed. The wrapper starts it automatically on macOS only
+  when the Canvas Authoring MCP server is intentionally loaded.
 - .NET 10 available in the Docker image.
 - Power Apps Studio open for the target app.
 - Coauthoring enabled in Power Apps Studio: Settings > Updates > Coauthoring.
 - The Power Apps Studio tab must stay open while using `sync_canvas` or
   `compile_canvas`.
 
-## One-Time Codex MCP Setup
+## On-Demand Codex MCP Setup
 
-`~/.codex/config.toml` should contain:
+This repo intentionally avoids workspace-level MCP auto-registration. An active
+`.mcp.json` or a persistent user-level `canvas-authoring` entry makes Codex run
+the Docker wrapper when the workspace opens, which starts Docker before you ask
+to use Power Apps.
+
+For Codex, install or refresh the user-level MCP entry only when starting a
+Canvas Apps editing session:
+
+```sh
+scripts/install-codex-mcp-config.sh
+```
+
+That writes this block to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.canvas-authoring]
-command = "/Users/alech/powerapps-codex/run-canvas-authoring-mcp.sh"
+command = "/Users/alech/IdeaProjects/powerapps-codex/run-canvas-authoring-mcp.sh"
 args = []
 ```
 
 The wrapper script:
 
-- Builds the local `canvas-authoring-mcp` Docker image.
+- Starts Docker Desktop on macOS when needed and waits for the daemon.
+- Runs the existing Docker image `canvas-authoring-mcp:latest` by default.
+  Override it with `CANVAS_AUTHORING_MCP_IMAGE` when needed.
 - Starts the URL opener bridge on port `8765`.
 - Starts the OAuth callback bridge on `127.0.0.1:1234`.
 - Runs the MCP container as `canvas-authoring-mcp-active`.
@@ -36,6 +51,12 @@ Do not run `run-canvas-authoring-mcp.sh` as a background service for normal use.
 It is a stdio MCP entrypoint, so Codex should start it when the
 `canvas-authoring` MCP server is loaded. Running it manually is only useful for
 debugging startup logs.
+
+After the Canvas Apps session is done, remove the user-level MCP entry:
+
+```sh
+scripts/remove-codex-mcp-config.sh
+```
 
 Important path rule: MCP tools run inside the container, so use `/workspace/...`
 paths, not `/Users/alech/...` paths.

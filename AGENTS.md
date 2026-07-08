@@ -27,7 +27,10 @@ Actualiza este canvas <Designer URL> para agregar filtros y un resumen.
 Treat that as authorization to:
 
 - Parse the Designer URL.
-- Connect the `canvas-authoring` MCP server.
+- Load and connect the `canvas-authoring` MCP server only when the user asks to
+  edit a Power Apps Canvas App. Do not keep it registered globally just to open
+  this workspace, because the MCP wrapper starts Docker when the server is
+  loaded.
 - Sync the current Canvas App state.
 - Modify `.pa.yaml` files.
 - Validate and push changes with `compile_canvas`.
@@ -151,4 +154,3 @@ Detailed human-facing workflow:
 ```text
 docs/powerapps-canvas-mcp-workflow.md
 ```
-

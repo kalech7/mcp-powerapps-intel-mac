@@ -1,7 +1,8 @@
 __pycache__/
 *.pyc
 *.log
+.DS_Store
 last-xdg-open-url.txt
 canvas-sync-verify/
 remote-check/
-
+.mcp.json
